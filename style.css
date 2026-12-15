@@ -345,5 +345,76 @@ footer span {
   footer {
     padding: 35px 15px;
   }
+   /* Product Image Gallery */
+
+.main-image {
+  position: relative;
+}
+
+.main-image img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.thumbnail-gallery {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.thumbnail {
+  width: 90px;
+  height: 110px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: white;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail.active {
+  border: 2px solid var(--gold);
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.gallery-arrow.prev {
+  left: 15px;
+}
+
+.gallery-arrow.next {
+  right: 15px;
+}
+
+@media (max-width: 768px) {
+  .thumbnail {
+    width: 75px;
+    height: 90px;
+  }
+
+  .gallery-arrow {
+    width: 34px;
+    height: 34px;
+  }
 }
 ```
