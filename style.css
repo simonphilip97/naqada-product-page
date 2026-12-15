@@ -64,12 +64,12 @@ button {
 /* PRODUCT LAYOUT */
 
 .product-page {
-  max-width: 1500px;
+  max-width: 1600px;
   margin: 55px auto;
-  padding: 0 5%;
+  padding: 0 6%;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
-  gap: 65px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(420px, 0.85fr);
+  gap: 55px;
   align-items: start;
 }
 
@@ -407,6 +407,18 @@ footer span {
 
   footer {
     padding: 35px 15px;
+  }
+  @media (min-width: 1200px) {
+  .product-info h1 {
+    max-width: 600px;
+  }
+
+  .color-options {
+    flex-wrap: nowrap;
+  }
+
+  .description {
+    max-width: 550px;
   }
 }
 ```
