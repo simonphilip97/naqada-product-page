@@ -196,7 +196,9 @@
   .product-page .product-info {
     width: 100%;
   }
-  /* MAIN NAVIGATION */
+}
+
+/* MAIN NAVIGATION */
 
 .main-navigation {
   display: flex;
