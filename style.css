@@ -1,212 +1,108 @@
-/* CATALOG */
+```css
+/* =====================================
+   NAQADA HAND CRAFTS
+   COMPLETE STORE DESIGN
+===================================== */
+
+:root {
+  --dark: #25231f;
+  --muted: #817d76;
+  --border: #e8e4de;
+  --cream: #f8f6f2;
+  --gold: #a17b60;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 [hidden] {
   display: none !important;
 }
 
-.catalog-section {
-  max-width: 1500px;
-  margin: 65px auto;
-  padding: 0 5%;
-}
+/* HEADER */
 
-.catalog-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.catalog-heading h1 {
-  font-family: "Playfair Display", serif;
-  font-size: 44px;
-  font-weight: 400;
-}
-
-.catalog-heading > p:last-child {
-  color: var(--muted);
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 35px 25px;
-}
-
-.product-card {
-  background: white;
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.product-card > img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  cursor: pointer;
-}
-
-.product-card-content {
-  padding: 20px;
-}
-
-.product-card-content h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.product-card-content p {
-  margin: 10px 0;
-}
-
-.view-product {
-  border: 1px solid var(--dark);
-  background: var(--dark);
-  color: white;
-  padding: 12px 20px;
-  width: 100%;
-  letter-spacing: 1px;
-}
-
-.message {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
-}
-
-/* HEADER CART */
-
-.cart-button {
-  border: 1px solid var(--border);
-  background: white;
-  padding: 12px 18px;
-  letter-spacing: 1px;
-}
-
-/* BACK BUTTON */
-
-.back-button {
-  grid-column: 1 / -1;
-  border: none;
-  background: transparent;
-  text-align: left;
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-}
-
-/* CART */
-
-.cart-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0,0,0,.45);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.cart-panel {
-  background: white;
-  width: min(450px, 100%);
-  height: 100%;
-  padding: 25px;
-  overflow-y: auto;
-}
-
-.cart-header,
-.cart-total {
+.site-header {
+  min-height: 85px;
+  padding: 18px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: white;
 }
 
-.cart-header button {
-  border: none;
-  background: transparent;
-  font-size: 30px;
+.brand {
+  display: flex;
+  flex-direction: column;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.2;
 }
 
-.cart-item {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
+.brand span {
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 5px;
 }
 
-.cart-item p {
-  color: var(--muted);
-  font-size: 13px;
+.cart-button {
+  padding: 12px 20px;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .3s;
 }
 
-.cart-item button {
-  border: none;
-  background: transparent;
-  color: #956b55;
-  margin-top: 8px;
-}
-
-.cart-footer {
-  margin-top: 30px;
-}
-
-.cart-total {
-  margin-bottom: 20px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .catalog-section {
-    margin: 35px auto;
-    padding: 0 15px;
-  }
-
-  .catalog-heading h1 {
-    font-size: 34px;
-  }
-
-  .product-grid {
-    gap: 18px 12px;
-  }
-
-  .product-card-content {
-    padding: 12px;
-  }
-
-  .product-card-content h3 {
-    font-size: 16px;
-  }
-
-  .view-product {
-    padding: 10px 5px;
-    font-size: 10px;
-  }
-
-  .product-page {
-    display: flex;
-    flex-direction: column;
-    padding: 0 18px;
-  }
-
-  .product-page .gallery,
-  .product-page .product-info {
-    width: 100%;
-  }
+.cart-button:hover {
+  background: var(--dark);
+  color: white;
 }
 
 /* MAIN NAVIGATION */
 
 .main-navigation {
+  min-height: 55px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 42px;
-  padding: 20px 25px;
-  background: #fff;
+  padding: 15px 25px;
+  background: white;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   position: relative;
@@ -216,18 +112,15 @@
 .main-navigation > a,
 .nav-dropdown-title {
   color: var(--dark);
-  text-decoration: none;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  transition: color .3s ease;
+  transition: color .3s;
 }
 
 .main-navigation a:hover {
-  color: #a17b60;
+  color: var(--gold);
 }
-
-/* DROPDOWN */
 
 .nav-dropdown {
   position: relative;
@@ -248,8 +141,8 @@
   position: absolute;
   top: 100%;
   left: -25px;
-  padding: 25px;
-  min-width: 250px;
+  min-width: 260px;
+  padding: 20px 25px;
   background: white;
   border: 1px solid var(--border);
   box-shadow: 0 12px 30px rgba(0,0,0,.08);
@@ -262,52 +155,40 @@
 
 .dropdown-menu a {
   display: block;
-  padding: 8px 0;
+  padding: 7px 0;
   color: var(--dark);
-  text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: .3px;
 }
 
 .dropdown-group {
-  margin-top: 15px;
+  margin-top: 13px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
 
 .dropdown-group > span {
   display: block;
-  margin-bottom: 8px;
-  color: #a17b60;
-  font-size: 10px;
+  margin-bottom: 7px;
+  color: var(--gold);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-/* MOBILE NAVIGATION */
+/* CATALOG */
 
-@media (max-width: 768px) {
-
-  .main-navigation {
-    justify-content: flex-start;
-    gap: 24px;
-    padding: 16px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .main-navigation > a,
-  .nav-dropdown-title {
-    font-size: 10px;
-  }
-
-  .dropdown-menu {
-    position: fixed;
-    top: auto;
-    left: 10px;
-    right: 10px;
-    max-height: 70vh;
-    overflow-y: auto;
-    white-space: normal;
-  }
+.catalog-section {
+  max-width: 1500px;
+  margin: 75px auto;
+  padding: 0 5%;
 }
+
+.catalog-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font
