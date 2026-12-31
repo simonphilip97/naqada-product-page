@@ -1,190 +1,603 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Naqada Hand Crafts</title>
-  <meta name="description" content="Discover luxury handmade shawls by Naqada Hand Crafts.">
+  <title>Naqada Hand Crafts | Handmade Luxury</title>
+
+  <meta name="description"
+    content="Discover unique handmade shawls, scarves and home textiles by Naqada Hand Crafts.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="site-header">
-  <a href="#" class="brand" id="homeLink">
-    NAQADA
-    <span>HAND CRAFTS</span>
-  </a>
+  <!-- HEADER -->
 
-  <button class="cart-button" id="cartButton">
-    BAG (<span id="cartCount">0</span>)
-  </button>
-</header>
+  <header class="site-header">
 
-<nav class="main-navigation">
-  <a href="#" data-page="home">HOME</a>
+    <a href="#" class="brand" id="homeLink">
+      NAQADA
+      <span>HAND CRAFTS</span>
+    </a>
 
-  <div class="nav-dropdown">
-    <a href="#" class="nav-dropdown-title">CATALOG <span>⌄</span></a>
-
-    <div class="dropdown-menu">
-      <a href="#" data-category="all">ALL PRODUCTS</a>
-
-      <div class="dropdown-group">
-        <span>SHAWLS</span>
-        <a href="#" data-category="luxury-shawls">Luxury Shawls</a>
-        <a href="#" data-category="heritage-shawls">Heritage Shawls</a>
-        <a href="#" data-category="pure-cotton-shawls">Pure Cotton Shawls</a>
-        <a href="#" data-category="pure-silk-shawls">Pure Silk Shawls</a>
-      </div>
-
-      <div class="dropdown-group">
-        <span>SCARVES & WRAPS</span>
-        <a href="#" data-category="artisan-scarves">Artisan Scarves</a>
-        <a href="#" data-category="mens-scarves">Men's Scarves & Wraps</a>
-      </div>
-
-      <div class="dropdown-group">
-        <span>HOME</span>
-        <a href="#" data-category="home-textiles">Home Textiles</a>
-      </div>
-
-      <div class="dropdown-group">
-        <span>FEATURED</span>
-        <a href="#" data-category="latest-creations">Latest Creations</a>
-        <a href="#" data-category="limited-edition">Limited Edition</a>
-      </div>
-    </div>
-  </div>
-
-  <a href="#" data-page="about">ABOUT US</a>
-  <a href="#" data-page="b2b">B2B</a>
-  <a href="#" data-page="contact">CONTACT</a>
-</nav>
-
-<main>
-
-  <section id="catalogSection" class="catalog-section">
-
-    <div class="catalog-heading">
-      <p class="eyebrow">NAQADA COLLECTION</p>
-      <h1>Handmade With Love</h1>
-      <p>Discover our unique handmade collection.</p>
-    </div>
-
-    <div id="loading" class="message">
-      Loading products...
-    </div>
-
-    <div id="errorMessage" class="message" hidden></div>
-
-    <div id="productGrid" class="product-grid"></div>
-
-  </section>
-
-  <section id="productSection" class="product-page" hidden>
-
-    <button id="backButton" class="back-button">
-      ← BACK TO COLLECTION
+    <button class="cart-button" id="cartButton">
+      BAG (<span id="cartCount">0</span>)
     </button>
 
-    <section class="gallery">
+  </header>
 
-      <div class="main-image">
-        <img id="mainImage" src="" alt="Product image">
 
-        <button class="gallery-arrow prev" id="prevImage">‹</button>
-        <button class="gallery-arrow next" id="nextImage">›</button>
-      </div>
+  <!-- NAVIGATION -->
 
-      <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+  <nav class="main-navigation">
 
-      <div class="gallery-note">
-        A PIECE OF ART. MADE BY HAND.
-      </div>
+    <a href="#" data-page="home">HOME</a>
 
-    </section>
+    <div class="nav-dropdown">
 
-    <section class="product-info">
+      <a href="#" class="nav-dropdown-title">
+        CATALOG <span>⌄</span>
+      </a>
 
-      <p class="eyebrow">NAQADA COLLECTION</p>
+      <div class="dropdown-menu">
 
-      <h1 id="productName"></h1>
+        <a href="#" data-category="all">ALL PRODUCTS</a>
 
-      <div class="price">
-        <span id="productPrice"></span>
-        <del id="oldPrice"></del>
-      </div>
+        <div class="dropdown-group">
+          <span>SHAWLS</span>
 
-      <p class="description" id="productDescription"></p>
+          <a href="#" data-category="luxury-shawls">Luxury Shawls</a>
 
-      <div id="variationContainer"></div>
+          <a href="#" data-category="heritage-shawls">Heritage Shawls</a>
 
-      <div class="option-group">
+          <a href="#" data-category="pure-cotton-shawls">Pure Cotton Shawls</a>
 
-        <label>QUANTITY</label>
+          <a href="#" data-category="pure-silk-shawls">Pure Silk Shawls</a>
+        </div>
 
-        <div class="quantity">
-          <button id="minus">−</button>
-          <span id="quantity">1</span>
-          <button id="plus">+</button>
+        <div class="dropdown-group">
+          <span>SCARVES & WRAPS</span>
+
+          <a href="#" data-category="artisan-scarves">Artisan Scarves</a>
+
+          <a href="#" data-category="mens-scarves">Men's Scarves & Wraps</a>
+        </div>
+
+        <div class="dropdown-group">
+          <span>HOME</span>
+
+          <a href="#" data-category="home-textiles">Home Textiles</a>
+        </div>
+
+        <div class="dropdown-group">
+          <span>FEATURED</span>
+
+          <a href="#" data-category="latest-creations">Latest Creations</a>
+
+          <a href="#" data-category="limited-edition">Limited Edition</a>
         </div>
 
       </div>
 
-      <button class="add-button" id="addButton">
-        ADD TO BAG
-      </button>
+    </div>
 
-      <p class="shipping-note">
-        Secure shopping · Quality craftsmanship · Elegant packaging
-      </p>
+    <a href="#aboutSection">ABOUT US</a>
+
+    <a href="#b2bSection">B2B</a>
+
+    <a href="#contactSection">CONTACT</a>
+
+  </nav>
+
+
+  <main>
+
+    <!-- HOME PAGE CONTENT -->
+
+    <div id="homeSections">
+
+      <!-- HERO SECTION -->
+
+      <section class="hero-section">
+
+        <div class="hero-image">
+
+          <img
+            src="https://easyorders.fra1.digitaloceanspaces.com/1765610433964775810.webp"
+            alt="Naqada handmade collection">
+
+        </div>
+
+        <div class="hero-content">
+
+          <p class="eyebrow">THE ART OF HANDMADE</p>
+
+          <h1>
+            Handmade<br>
+            With Love.
+          </h1>
+
+          <p>
+            Discover the beauty of authentic craftsmanship
+            and timeless handmade creations.
+          </p>
+
+          <a href="#" class="hero-button" data-category="all">
+            EXPLORE COLLECTION
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- INTRODUCTION -->
+
+      <section class="intro-section">
+
+        <p class="eyebrow">NAQADA HAND CRAFTS</p>
+
+        <h2>
+          Where Tradition Meets Elegance
+        </h2>
+
+        <p>
+          Every piece tells a story of creativity,
+          heritage and the beauty of handmade craftsmanship.
+        </p>
+
+      </section>
+
+
+      <!-- COLLECTIONS -->
+
+      <section class="collections-section">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">DISCOVER OUR WORLD</p>
+
+          <h2>Explore Our Collections</h2>
+
+          <p>
+            Carefully crafted pieces for every style and occasion.
+          </p>
+
+        </div>
+
+
+        <div class="collection-grid">
+
+
+          <!-- LUXURY SHAWLS -->
+
+          <a href="#" class="collection-card"
+            data-category="luxury-shawls">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1765610433964775810.webp"
+              alt="Luxury Shawls">
+
+            <div class="collection-overlay">
+              <span>01</span>
+              <h3>Luxury Shawls</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+          <!-- HERITAGE -->
+
+          <a href="#" class="collection-card"
+            data-category="heritage-shawls">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1765609758420997607.webp"
+              alt="Heritage Shawls">
+
+            <div class="collection-overlay">
+              <span>02</span>
+              <h3>Heritage Shawls</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+          <!-- COTTON -->
+
+          <a href="#" class="collection-card"
+            data-category="pure-cotton-shawls">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1765610043566437060.webp"
+              alt="Pure Cotton Shawls">
+
+            <div class="collection-overlay">
+              <span>03</span>
+              <h3>Pure Cotton</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+          <!-- SILK -->
+
+          <a href="#" class="collection-card"
+            data-category="pure-silk-shawls">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1771760171721893259.png"
+              alt="Pure Silk Shawls">
+
+            <div class="collection-overlay">
+              <span>04</span>
+              <h3>Pure Silk</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+          <!-- SCARVES -->
+
+          <a href="#" class="collection-card"
+            data-category="artisan-scarves">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1765610419495674709.webp"
+              alt="Artisan Scarves">
+
+            <div class="collection-overlay">
+              <span>05</span>
+              <h3>Artisan Scarves</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+          <!-- HOME TEXTILES -->
+
+          <a href="#" class="collection-card"
+            data-category="home-textiles">
+
+            <img
+              src="https://easyorders.fra1.digitaloceanspaces.com/1779712410163933643.webp"
+              alt="Home Textiles">
+
+            <div class="collection-overlay">
+              <span>06</span>
+              <h3>Home Textiles</h3>
+              <p>DISCOVER COLLECTION →</p>
+            </div>
+
+          </a>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- LIMITED EDITION -->
+
+      <section class="limited-section">
+
+        <div class="limited-content">
+
+          <p class="eyebrow">EXCLUSIVE CREATIONS</p>
+
+          <h2>
+            Made To Be<br>
+            One Of A Kind.
+          </h2>
+
+          <p>
+            Discover our limited pieces, thoughtfully
+            handmade in small quantities.
+          </p>
+
+          <a href="#" data-category="limited-edition"
+            class="hero-button">
+
+            EXPLORE LIMITED EDITION
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- BRAND STORY -->
+
+      <section class="about-section" id="aboutSection">
+
+        <div class="about-content">
+
+          <p class="eyebrow">OUR STORY</p>
+
+          <h2>
+            The Beauty Of<br>
+            Handmade Art.
+          </h2>
+
+          <p>
+            At Naqada Hand Crafts, we celebrate the art
+            of handmade creations.
+
+            Each piece reflects our appreciation for
+            craftsmanship, creativity and timeless design.
+          </p>
+
+          <a href="#" data-category="all" class="text-link">
+            DISCOVER OUR COLLECTION →
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- B2B -->
+
+      <section class="b2b-section" id="b2bSection">
+
+        <p class="eyebrow">BUSINESS PARTNERSHIPS</p>
+
+        <h2>Let's Create Together.</h2>
+
+        <p>
+          Interested in wholesale or business partnerships?
+          Connect with Naqada Hand Crafts.
+        </p>
+
+        <a href="#contactSection" class="hero-button">
+          CONTACT US
+        </a>
+
+      </section>
+
+
+      <!-- CONTACT -->
+
+      <section class="contact-section" id="contactSection">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h2>We Would Love To Hear From You.</h2>
+
+        <p>
+          For inquiries and collaborations,
+          get in touch with our team.
+        </p>
+
+      </section>
+
+    </div>
+
+
+    <!-- PRODUCT CATALOG -->
+
+    <section id="catalogSection" class="catalog-section">
+
+      <div class="catalog-heading">
+
+        <p class="eyebrow">NAQADA COLLECTION</p>
+
+        <h1>Handmade With Love</h1>
+
+        <p>Discover our unique handmade collection.</p>
+
+      </div>
+
+      <div id="loading" class="message">
+        Loading products...
+      </div>
+
+      <div id="errorMessage" class="message" hidden></div>
+
+      <div id="productGrid" class="product-grid"></div>
 
     </section>
 
-  </section>
 
-</main>
+    <!-- PRODUCT DETAILS -->
 
-<div class="cart-overlay" id="cartOverlay" hidden>
+    <section id="productSection" class="product-page" hidden>
 
-  <div class="cart-panel">
+      <button id="backButton" class="back-button">
+        ← BACK TO COLLECTION
+      </button>
 
-    <div class="cart-header">
-      <h2>Your Bag</h2>
-      <button id="closeCart">×</button>
-    </div>
+      <section class="gallery">
 
-    <div id="cartItems"></div>
+        <div class="main-image">
 
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span>Total</span>
-        <strong id="cartTotal">0 EGP</strong>
+          <img id="mainImage" src="" alt="Product image">
+
+          <button class="gallery-arrow prev" id="prevImage">
+            ‹
+          </button>
+
+          <button class="gallery-arrow next" id="nextImage">
+            ›
+          </button>
+
+        </div>
+
+        <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+
+        <div class="gallery-note">
+          A PIECE OF ART. MADE BY HAND.
+        </div>
+
+      </section>
+
+
+      <section class="product-info">
+
+        <p class="eyebrow">NAQADA COLLECTION</p>
+
+        <h1 id="productName"></h1>
+
+        <div class="price">
+
+          <span id="productPrice"></span>
+
+          <del id="oldPrice"></del>
+
+        </div>
+
+        <p class="description" id="productDescription"></p>
+
+        <div id="variationContainer"></div>
+
+        <div class="option-group">
+
+          <label>QUANTITY</label>
+
+          <div class="quantity">
+
+            <button id="minus">−</button>
+
+            <span id="quantity">1</span>
+
+            <button id="plus">+</button>
+
+          </div>
+
+        </div>
+
+        <button class="add-button" id="addButton">
+          ADD TO BAG
+        </button>
+
+        <p class="shipping-note">
+          Secure shopping · Quality craftsmanship · Elegant packaging
+        </p>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- SHOPPING BAG -->
+
+  <div class="cart-overlay" id="cartOverlay" hidden>
+
+    <div class="cart-panel">
+
+      <div class="cart-header">
+
+        <h2>Your Bag</h2>
+
+        <button id="closeCart">×</button>
+
       </div>
 
-      <button id="checkoutButton" class="add-button">
-        PROCEED TO CHECKOUT
-      </button>
+      <div id="cartItems"></div>
+
+      <div class="cart-footer">
+
+        <div class="cart-total">
+
+          <span>Total</span>
+
+          <strong id="cartTotal">0 EGP</strong>
+
+        </div>
+
+        <button id="checkoutButton" class="add-button">
+          PROCEED TO CHECKOUT
+        </button>
+
+      </div>
+
     </div>
 
   </div>
 
-</div>
 
-<footer>
-  <p>NAQADA HAND CRAFTS</p>
-  <span>HANDMADE · TIMELESS · UNIQUE</span>
-</footer>
+  <!-- FOOTER -->
 
-<script src="script.js"></script>
+  <footer class="site-footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+
+        <a href="#" class="brand" id="footerHomeLink">
+          NAQADA
+          <span>HAND CRAFTS</span>
+        </a>
+
+        <p>
+          Handmade with love.<br>
+          Inspired by tradition.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <h3>EXPLORE</h3>
+
+        <a href="#" data-category="all">All Products</a>
+
+        <a href="#" data-category="luxury-shawls">Luxury Shawls</a>
+
+        <a href="#" data-category="heritage-shawls">Heritage Shawls</a>
+
+        <a href="#" data-category="pure-silk-shawls">Pure Silk Shawls</a>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <h3>INFORMATION</h3>
+
+        <a href="#aboutSection">About Us</a>
+
+        <a href="#b2bSection">B2B</a>
+
+        <a href="#contactSection">Contact</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>© 2026 NAQADA HAND CRAFTS. ALL RIGHTS RESERVED.</p>
+
+      <span>HANDMADE · TIMELESS · UNIQUE</span>
+
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
 
 </body>
+
 </html>
