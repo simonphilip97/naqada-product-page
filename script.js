@@ -269,49 +269,6 @@ function renderProducts(list = products) {
 
   }
 }
-    $("productGrid").innerHTML = "";
-
-    products.forEach(product => {
-
-      const images = productImages(product);
-
-      const card = document.createElement("article");
-
-      card.className = "product-card";
-
-      const image = document.createElement("img");
-
-      image.src = images[0] || "https://placehold.co/600x750";
-      image.alt = safeText(product.name);
-      image.loading = "lazy";
-
-      const content = document.createElement("div");
-
-      content.className = "product-card-content";
-
-      const name = document.createElement("h3");
-      name.textContent = product.name;
-
-      const price = document.createElement("p");
-      price.textContent = money(productPrice(product));
-
-      const button = document.createElement("button");
-      button.textContent = "VIEW PRODUCT";
-      button.className = "view-product";
-
-      button.addEventListener("click", () => openProduct(product));
-
-      image.addEventListener("click", () => openProduct(product));
-
-      content.append(name, price, button);
-      card.append(image, content);
-
-      $("productGrid").appendChild(card);
-
-    });
-
-  }
-
   // -----------------------------
   // OPEN PRODUCT
   // -----------------------------
