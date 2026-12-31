@@ -660,15 +660,6 @@ function showCatalog() {
   showCategory("all");
 
 }
-  function showCatalog() {
-
-    $("productSection").hidden = true;
-    $("catalogSection").hidden = false;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-  }
-
   // Checkout will be connected after verifying
   // the exact EasyOrders order payload.
 
