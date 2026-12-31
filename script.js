@@ -159,10 +159,11 @@ function renderProducts(list = products) {
 
   });
 }
-  async function showCategory(category) {
+async function showCategory(category) {
 
   currentCategory = category;
 
+  $("homeSections").hidden = true;
   $("productSection").hidden = true;
   $("catalogSection").hidden = false;
 
@@ -273,16 +274,17 @@ function renderProducts(list = products) {
   // OPEN PRODUCT
   // -----------------------------
 
-  function openProduct(product) {
+function openProduct(product) {
 
-    selectedProduct = product;
-    selectedVariant = null;
-    selectedProps = {};
-    quantity = 1;
-    currentImage = 0;
+  selectedProduct = product;
+  selectedVariant = null;
+  selectedProps = {};
+  quantity = 1;
+  currentImage = 0;
 
-    $("catalogSection").hidden = true;
-    $("productSection").hidden = false;
+  $("homeSections").hidden = true;
+  $("catalogSection").hidden = true;
+  $("productSection").hidden = false;
 
     $("productName").textContent = product.name || "";
 
@@ -587,16 +589,25 @@ function renderProducts(list = products) {
     $("cartOverlay").hidden = true;
   });
 
-  $("backButton").addEventListener("click", showCatalog);
+// BACK BUTTON
+$("backButton").addEventListener("click", showCatalog);
 
-  $("homeLink").addEventListener("click", event => {
 
-    event.preventDefault();
-    showCatalog();
+// HEADER LOGO
+$("homeLink").addEventListener("click", event => {
+  event.preventDefault();
+  showHome();
+});
 
-  });
-// CONNECT CATEGORY MENU
 
+// FOOTER LOGO
+$("footerHomeLink").addEventListener("click", event => {
+  event.preventDefault();
+  showHome();
+});
+
+
+// CATEGORY MENU
 document.querySelectorAll("[data-category]").forEach(link => {
 
   link.addEventListener("click", event => {
@@ -609,19 +620,46 @@ document.querySelectorAll("[data-category]").forEach(link => {
 
 });
 
-// HOME MENU
 
+// HOME MENU
 document.querySelectorAll('[data-page="home"]').forEach(link => {
 
   link.addEventListener("click", event => {
 
     event.preventDefault();
 
-    showCategory("all");
+    showHome();
 
   });
 
 });
+
+
+// SHOW HOME PAGE
+function showHome() {
+
+  $("homeSections").hidden = false;
+  $("catalogSection").hidden = true;
+  $("productSection").hidden = true;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// SHOW ALL PRODUCTS
+function showCatalog() {
+
+  $("homeSections").hidden = true;
+  $("productSection").hidden = true;
+  $("catalogSection").hidden = false;
+
+  showCategory("all");
+
+}
   function showCatalog() {
 
     $("productSection").hidden = true;
