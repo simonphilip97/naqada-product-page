@@ -1,7 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   const API = "https://naqada-api.semonphilip10.workers.dev";
+const CATEGORY_IDS = {
+  "luxury-shawls": "8bf6f4e7-8561-475a-a7af-b8de640bed96",
+  "heritage-shawls": "db197973-2cdb-4265-95f2-f56a45da287a",
+  "pure-cotton-shawls": "7747c9c3-3648-49d0-8b65-6508969a570c",
+  "pure-silk-shawls": "27ec2068-116b-4f6d-9bc9-59ab46df0dfd",
+  "artisan-scarves": "63112377-f1e8-434b-a99b-a0b176d9f735",
+  "mens-scarves": "aff3552b-46d8-40db-a259-39a0d54d695b",
+  "home-textiles": "831758eb-0ead-4adc-9722-ce7c67cd1fe8"
+};
 
+let currentCategory = "all";
   let products = [];
   let selectedProduct = null;
   let selectedVariant = null;
@@ -104,8 +114,161 @@ document.addEventListener("DOMContentLoaded", () => {
   // PRODUCT GRID
   // -----------------------------
 
-  function renderProducts() {
+function renderProducts(list = products) {
 
+  $("productGrid").innerHTML = "";
+
+  if (!list.length) {
+    $("productGrid").innerHTML =
+      '<p class="message">No products found in this collection.</p>';
+    return;
+  }
+
+  list.forEach(product => {
+
+    const images = productImages(product);
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.src = images[0] || "https://placehold.co/600x750";
+    image.alt = safeText(product.name);
+    image.loading = "lazy";
+
+    const content = document.createElement("div");
+    content.className = "product-card-content";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = money(productPrice(product));
+
+    const button = document.createElement("button");
+    button.textContent = "VIEW PRODUCT";
+    button.className = "view-product";
+
+    button.addEventListener("click", () => openProduct(product));
+    image.addEventListener("click", () => openProduct(product));
+
+    content.append(name, price, button);
+    card.append(image, content);
+
+    $("productGrid").appendChild(card);
+
+  });
+}
+  async function showCategory(category) {
+
+  currentCategory = category;
+
+  $("productSection").hidden = true;
+  $("catalogSection").hidden = false;
+
+  $("loading").hidden = false;
+  $("errorMessage").hidden = true;
+  $("productGrid").innerHTML = "";
+
+  try {
+
+    let list = [];
+
+    if (category === "all") {
+      list = products;
+
+    } else if (category === "latest-creations") {
+
+      list = [...products].sort((a, b) =>
+        new Date(b.created_at) - new Date(a.created_at)
+      );
+
+    } else if (category === "limited-edition") {
+
+      list = products.filter(product => {
+
+        if (product.track_stock !== true) return false;
+
+        return (product.variants || []).some(variant =>
+          Number(variant.quantity) === 1
+        );
+
+      });
+
+    } else {
+
+      const categoryId = CATEGORY_IDS[category];
+
+      if (!categoryId) {
+        throw new Error("Unknown category");
+      }
+
+      const params = new URLSearchParams();
+
+      params.set(
+        "filter",
+        `category_id||eq||${categoryId}`
+      );
+
+      params.set(
+        "join",
+        "Variations.Props,Variants.VariationProps"
+      );
+
+      const response = await fetch(
+        API + "/api/products?" + params.toString()
+      );
+
+      if (!response.ok) {
+        throw new Error("Category API error: " + response.status);
+      }
+
+      const result = await response.json();
+
+      list = Array.isArray(result)
+        ? result
+        : result.data || result.products || [];
+
+      if (!Array.isArray(list)) {
+        throw new Error("Unexpected products response");
+      }
+    }
+
+    renderProducts(list);
+
+    const titles = {
+      "all": "All Products",
+      "luxury-shawls": "Luxury Shawls",
+      "heritage-shawls": "Heritage Shawls",
+      "pure-cotton-shawls": "Pure Cotton Shawls",
+      "pure-silk-shawls": "Pure Silk Shawls",
+      "artisan-scarves": "Artisan Scarves",
+      "mens-scarves": "Men's Scarves & Wraps",
+      "home-textiles": "Home Textiles",
+      "latest-creations": "Latest Creations",
+      "limited-edition": "Limited Edition"
+    };
+
+    document.querySelector(".catalog-heading h1").textContent =
+      titles[category] || "NAQADA COLLECTION";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("errorMessage").textContent =
+      "Unable to load this collection. Please try again.";
+
+    $("errorMessage").hidden = false;
+
+  } finally {
+
+    $("loading").hidden = true;
+
+  }
+}
     $("productGrid").innerHTML = "";
 
     products.forEach(product => {
@@ -475,7 +638,33 @@ document.addEventListener("DOMContentLoaded", () => {
     showCatalog();
 
   });
+// CONNECT CATEGORY MENU
 
+document.querySelectorAll("[data-category]").forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    showCategory(link.dataset.category);
+
+  });
+
+});
+
+// HOME MENU
+
+document.querySelectorAll('[data-page="home"]').forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    showCategory("all");
+
+  });
+
+});
   function showCatalog() {
 
     $("productSection").hidden = true;
