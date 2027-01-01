@@ -502,64 +502,91 @@ function openProduct(product) {
 
   function updateCart() {
   localStorage.setItem("naqadaCart", JSON.stringify(cart));
-    $("cartCount").textContent =
-      cart.reduce((sum, item) => sum + item.quantity, 0);
 
-    $("cartItems").innerHTML = "";
+  $("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
 
-    let total = 0;
+  $("cartItems").innerHTML = "";
 
-    cart.forEach(item => {
+  let total = 0;
 
-      const price = item.variant
-        ? Number(item.variant.sale_price || item.variant.price || 0)
-        : productPrice(item.product);
+  cart.forEach(item => {
+    const price = item.variant
+      ? Number(item.variant.sale_price || item.variant.price || 0)
+      : productPrice(item.product);
 
-      total += price * item.quantity;
+    total += price * item.quantity;
 
-      const row = document.createElement("div");
+    const row = document.createElement("div");
+    row.className = "cart-item";
 
-      row.className = "cart-item";
+    const image = document.createElement("img");
+    image.src = productImages(item.product)[0] || "https://placehold.co/120x150";
+    image.alt = item.product.name;
+    image.className = "cart-item-image";
 
-      const title = document.createElement("strong");
+    const info = document.createElement("div");
+    info.className = "cart-item-info";
 
-      title.textContent = item.product.name;
+    const title = document.createElement("strong");
+    title.textContent = item.product.name;
 
-      const details = document.createElement("p");
+    const details = document.createElement("p");
 
-      details.textContent =
-        "Quantity: " + item.quantity;
+    details.textContent = item.variant
+      ? item.variant.variation_props.map(
+          prop => prop.variation_prop
+        ).join(", ")
+      : "";
 
-      if (item.variant) {
+    const itemPrice = document.createElement("p");
+    itemPrice.textContent = money(price);
 
-        details.textContent += " | " +
-          item.variant.variation_props.map(
-            prop => prop.variation_prop
-          ).join(", ");
+    const controls = document.createElement("div");
+    controls.className = "cart-quantity-controls";
 
-      }
+    const minus = document.createElement("button");
+    minus.textContent = "−";
 
-      const remove = document.createElement("button");
-
-      remove.textContent = "Remove";
-
-      remove.addEventListener("click", () => {
-
+    minus.addEventListener("click", () => {
+      if (item.quantity > 1) {
+        item.quantity--;
+      } else {
         cart = cart.filter(cartItem => cartItem.key !== item.key);
-
-        updateCart();
-
-      });
-
-      row.append(title, details, remove);
-
-      $("cartItems").appendChild(row);
-
+      }
+      updateCart();
     });
 
-    $("cartTotal").textContent = money(total);
+    const quantityText = document.createElement("span");
+    quantityText.textContent = item.quantity;
 
-  }
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+
+    plus.addEventListener("click", () => {
+      item.quantity++;
+      updateCart();
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.className = "cart-remove";
+
+    remove.addEventListener("click", () => {
+      cart = cart.filter(cartItem => cartItem.key !== item.key);
+      updateCart();
+    });
+
+    controls.append(minus, quantityText, plus);
+
+    info.append(title, details, itemPrice, controls, remove);
+    row.append(image, info);
+
+    $("cartItems").appendChild(row);
+  });
+
+  $("cartTotal").textContent = money(total);
+}
 
   $("cartButton").addEventListener("click", () => {
     $("cartOverlay").hidden = false;
