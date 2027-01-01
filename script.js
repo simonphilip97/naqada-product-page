@@ -188,11 +188,9 @@ async function showCategory(category) {
       list = products;
 
     } else if (category === "latest-creations") {
-  list = [...products].sort((a, b) => {
-    return new Date(b.created_at || 0) -
-           new Date(a.created_at || 0);
-  });
-    }
+  list = [...products].sort((a, b) =>
+    new Date(b.created_at) - new Date(a.created_at)
+  );
 
     } else if (category === "limited-edition") {
   list = products.filter(product =>
