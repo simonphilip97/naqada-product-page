@@ -192,7 +192,7 @@ async function showCategory(category) {
     return new Date(b.created_at || 0) -
            new Date(a.created_at || 0);
   });
-}
+    }
 
     } else if (category === "limited-edition") {
   list = products.filter(product =>
