@@ -33,14 +33,17 @@ let currentCategory = "all";
   // -----------------------------
 
   async function loadProducts() {
+  $("loading").hidden = false;
+  $("errorMessage").hidden = true;
 
-    $("loading").hidden = false;
-    $("errorMessage").hidden = true;
+  try {
+    let allProducts = [];
+    let currentPage = 1;
+    let totalPages = 1;
 
-    try {
-
+    do {
       const response = await fetch(
-        API + "/api/products?join=categories,Variations.Props,Variants.VariationProps"
+        API + "/api/products?join=categories,Variations.Props,Variants.VariationProps&page=" + currentPage
       );
 
       if (!response.ok) {
@@ -49,33 +52,39 @@ let currentCategory = "all";
 
       const result = await response.json();
 
-      products = Array.isArray(result)
+      const pageProducts = Array.isArray(result)
         ? result
         : result.data || result.products || [];
 
-      if (!products.length) {
-        throw new Error("No products were returned.");
-      }
+      allProducts = allProducts.concat(pageProducts);
 
-      renderProducts();
+      totalPages = Number(result.totalPages || 1);
+      currentPage++;
 
-    } catch (error) {
+    } while (currentPage <= totalPages);
 
-      console.error(error);
+    products = allProducts;
 
-      $("errorMessage").textContent =
-        "Unable to load products. Please try again.";
-
-      $("errorMessage").hidden = false;
-
-    } finally {
-
-      $("loading").hidden = true;
-
+    if (!products.length) {
+      throw new Error("No products were returned.");
     }
 
-  }
+    console.log("Total products loaded:", products.length);
 
+    renderProducts();
+
+  } catch (error) {
+    console.error(error);
+
+    $("errorMessage").textContent =
+      "Unable to load products. Please try again.";
+
+    $("errorMessage").hidden = false;
+
+  } finally {
+    $("loading").hidden = true;
+  }
+}
   // -----------------------------
   // PRODUCT HELPERS
   // -----------------------------
