@@ -169,7 +169,6 @@ function renderProducts(list = products) {
   });
 }
 async function showCategory(category) {
-
   currentCategory = category;
 
   $("homeSections").hidden = true;
@@ -181,40 +180,43 @@ async function showCategory(category) {
   $("productGrid").innerHTML = "";
 
   try {
-
     let list = [];
 
     if (category === "all") {
-      list = products;
+      list = [...products];
 
     } else if (category === "latest-creations") {
-  list = [...products].sort((a, b) =>
-    new Date(b.created_at) - new Date(a.created_at)
-  );
+
+      list = [...products].sort((a, b) => {
+        const dateA = new Date(a.created_at || 0).getTime();
+        const dateB = new Date(b.created_at || 0).getTime();
+
+        return dateB - dateA;
+      });
 
     } else if (category === "limited-edition") {
-  list = products.filter(product =>
-    (product.variants || []).some(variant =>
-      Number(variant.quantity) === 1
-    )
-  );
+
+      list = products.filter(product =>
+        (product.variants || []).some(variant =>
+          Number(variant.quantity) === 1
+        )
+      );
 
     } else {
 
-  const categoryId = CATEGORY_IDS[category];
+      const categoryId = CATEGORY_IDS[category];
 
-  if (!categoryId) {
-    throw new Error("Unknown category");
-  }
+      if (!categoryId) {
+        throw new Error("Unknown category: " + category);
+      }
 
-  list = products.filter(product =>
-    Array.isArray(product.categories) &&
-    product.categories.some(cat =>
-      String(cat.id) === String(categoryId)
-    )
-  );
-
-}
+      list = products.filter(product =>
+        Array.isArray(product.categories) &&
+        product.categories.some(cat =>
+          String(cat.id) === String(categoryId)
+        )
+      );
+    }
 
     renderProducts(list);
 
@@ -237,8 +239,7 @@ async function showCategory(category) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
   } catch (error) {
-
-    console.error(error);
+    console.error("Collection error:", error);
 
     $("errorMessage").textContent =
       "Unable to load this collection. Please try again.";
@@ -246,9 +247,7 @@ async function showCategory(category) {
     $("errorMessage").hidden = false;
 
   } finally {
-
     $("loading").hidden = true;
-
   }
 }
   // -----------------------------
