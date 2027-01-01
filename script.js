@@ -194,16 +194,11 @@ async function showCategory(category) {
       );
 
     } else if (category === "limited-edition") {
-
-      list = products.filter(product => {
-
-        if (product.track_stock !== true) return false;
-
-        return (product.variants || []).some(variant =>
-          Number(variant.quantity) === 1
-        );
-
-      });
+  list = products.filter(product =>
+    (product.variants || []).some(variant =>
+      Number(variant.quantity) === 1
+    )
+  );
 
     } else {
 
