@@ -672,11 +672,14 @@ function showCatalog() {
 
   $("checkoutButton").addEventListener("click", () => {
 
-    alert(
-      "Your bag is ready. Checkout connection is the next step."
-    );
+  if (!cart.length) {
+    alert("Your bag is empty.");
+    return;
+  }
 
-  });
+  window.location.href = "checkout.html";
+
+});
   updateCart();
   loadProducts();
 
