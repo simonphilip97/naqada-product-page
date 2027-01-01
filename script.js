@@ -40,7 +40,7 @@ let currentCategory = "all";
     try {
 
       const response = await fetch(
-        API + "/api/products?join=Variations.Props,Variants.VariationProps"
+        API + "/api/products?join=categories,Variations.Props,Variants.VariationProps"
       );
 
       if (!response.ok) {
@@ -198,42 +198,20 @@ async function showCategory(category) {
 
     } else {
 
-      const categoryId = CATEGORY_IDS[category];
+  const categoryId = CATEGORY_IDS[category];
 
-      if (!categoryId) {
-        throw new Error("Unknown category");
-      }
+  if (!categoryId) {
+    throw new Error("Unknown category");
+  }
 
-      const params = new URLSearchParams();
+  list = products.filter(product =>
+    Array.isArray(product.categories) &&
+    product.categories.some(cat =>
+      String(cat.id) === String(categoryId)
+    )
+  );
 
-      params.set(
-        "filter",
-        `category_id||eq||${categoryId}`
-      );
-
-      params.set(
-        "join",
-        "Variations.Props,Variants.VariationProps"
-      );
-
-      const response = await fetch(
-        API + "/api/products?" + params.toString()
-      );
-
-      if (!response.ok) {
-        throw new Error("Category API error: " + response.status);
-      }
-
-      const result = await response.json();
-
-      list = Array.isArray(result)
-        ? result
-        : result.data || result.products || [];
-
-      if (!Array.isArray(list)) {
-        throw new Error("Unexpected products response");
-      }
-    }
+}
 
     renderProducts(list);
 
