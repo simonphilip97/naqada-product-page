@@ -19,7 +19,7 @@ let currentCategory = "all";
   let quantity = 1;
   let currentImage = 0;
 
-  let cart = [];
+  let cart = JSON.parse(localStorage.getItem("naqadaCart") || "[]");
 
   const $ = id => document.getElementById(id);
 
@@ -501,7 +501,7 @@ function openProduct(product) {
   });
 
   function updateCart() {
-
+  localStorage.setItem("naqadaCart", JSON.stringify(cart));
     $("cartCount").textContent =
       cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -650,7 +650,7 @@ function showCatalog() {
     );
 
   });
-
+  updateCart();
   loadProducts();
 
 });
