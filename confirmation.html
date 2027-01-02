@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Order Confirmed | NAQADA HAND CRAFTS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .confirmation-page {
+      max-width: 650px;
+      margin: 90px auto;
+      padding: 30px 25px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 65px;
+      height: 65px;
+      border: 1px solid #222;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 28px;
+    }
+
+    .confirmation-page h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .confirmation-page p {
+      color: #777;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .order-number {
+      margin: 35px 0;
+      padding: 22px;
+      background: #f8f7f5;
+    }
+
+    .order-number span {
+      display: block;
+      font-size: 11px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .order-number strong {
+      font-size: 18px;
+    }
+
+    .confirmation-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+      margin-top: 25px;
+    }
+
+    .confirmation-button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 17px 35px;
+      background: #222;
+      color: white;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .confirmation-page {
+        margin: 45px auto;
+      }
+
+      .confirmation-page h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="confirmation-page">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Thank You for Your Order</h1>
+
+    <p>
+      Your order has been successfully received.
+      Our team will contact you to confirm the details.
+    </p>
+
+    <div class="order-number">
+      <span>ORDER NUMBER</span>
+      <strong id="orderNumber">NAQADA</strong>
+    </div>
+
+    <div class="confirmation-total">
+      <span>Total</span>
+      <strong id="orderTotal">—</strong>
+    </div>
+
+    <p>
+      Payment Method: Cash on Delivery
+    </p>
+
+    <a href="index.html" class="confirmation-button">
+      CONTINUE SHOPPING
+    </a>
+
+  </main>
+
+  <script src="confirmation.js"></script>
+
+</body>
+</html>
