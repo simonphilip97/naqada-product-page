@@ -7,9 +7,43 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const itemsContainer = document.getElementById("checkoutItems");
+  const subtotalElement = document.getElementById("checkoutSubtotal");
+  const shippingElement = document.getElementById("checkoutShipping");
   const totalElement = document.getElementById("checkoutTotal");
+  const governorateSelect = document.getElementById("customerGovernorate");
   const form = document.getElementById("checkoutForm");
   const submitButton = form.querySelector('[type="submit"]');
+
+  const shippingRates = {
+    "Cairo": 120,
+    "Giza": 120,
+    "Alexandria": 125,
+    "Beheira": 125,
+    "Sharqia": 135,
+    "Dakahlia": 135,
+    "Gharbia": 135,
+    "Port Said": 135,
+    "Damietta": 135,
+    "Ismailia": 135,
+    "Kafr El Sheikh": 135,
+    "Monufia": 135,
+    "Qalyubia": 135,
+    "Suez": 135,
+    "North Coast": 175,
+    "Matrouh": 175,
+    "New Valley": 190,
+    "North Sinai": 190,
+    "South Sinai": 190,
+    "Fayoum": 150,
+    "Beni Suef": 150,
+    "Minya": 150,
+    "Red Sea": 165,
+    "Assiut": 150,
+    "Sohag": 150,
+    "Qena": 165,
+    "Luxor": 165,
+    "Aswan": 165
+  };
 
   const money = value =>
     Number(value || 0).toLocaleString("en-US") + " EGP";
@@ -46,13 +80,19 @@ document.addEventListener("DOMContentLoaded", () => {
       : productPrice(item.product);
   }
 
+  function getShippingCost() {
+    return shippingRates[governorateSelect.value] || 0;
+  }
+
   function renderCheckout() {
     itemsContainer.innerHTML = "";
 
-    let total = 0;
+    let subtotal = 0;
 
     if (!cart.length) {
       itemsContainer.textContent = "Your bag is empty.";
+      subtotalElement.textContent = money(0);
+      shippingElement.textContent = money(0);
       totalElement.textContent = money(0);
       submitButton.disabled = true;
       return;
@@ -62,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cart.forEach(item => {
       const price = getItemPrice(item);
-      total += price * item.quantity;
+      subtotal += price * item.quantity;
 
       const row = document.createElement("div");
       row.className = "checkout-product";
@@ -71,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image.src =
         productImages(item.product)[0] ||
         "https://placehold.co/120x150";
+
       image.alt = item.product.name;
 
       const info = document.createElement("div");
@@ -80,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
       name.textContent = item.product.name;
 
       const details = document.createElement("p");
+
       details.textContent = item.variant
         ? (item.variant.variation_props || [])
             .map(prop => prop.variation_prop)
@@ -94,11 +136,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
       info.append(name, details, quantity, itemTotal);
       row.append(image, info);
+
       itemsContainer.appendChild(row);
     });
 
-    totalElement.textContent = money(total);
+    const shipping = getShippingCost();
+
+    subtotalElement.textContent = money(subtotal);
+    shippingElement.textContent = money(shipping);
+    totalElement.textContent = money(subtotal + shipping);
   }
+
+  governorateSelect.addEventListener("change", renderCheckout);
 
   renderCheckout();
 
@@ -107,6 +156,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!cart.length) {
       alert("Your bag is empty.");
+      return;
+    }
+
+    const government = governorateSelect.value;
+
+    if (!government || !shippingRates[government]) {
+      alert("Please select a valid governorate.");
       return;
     }
 
@@ -133,12 +189,13 @@ document.addEventListener("DOMContentLoaded", () => {
       phone: document.getElementById("customerPhone").value.trim(),
       phone_alt: document.getElementById("customerWhatsApp").value.trim(),
       country: "Egypt",
-      government: document.getElementById("customerGovernorate").value.trim(),
+      government: government,
       address:
         document.getElementById("customerCity").value.trim() +
         " - " +
         document.getElementById("customerAddress").value.trim(),
       payment_method: "cod",
+      shipping_cost: shippingRates[government],
       note: document.getElementById("orderNotes").value.trim(),
       products: orderProducts
     };
@@ -157,8 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const result = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || response.status !== 201) {
         console.error("EasyOrders error:", result);
+
         throw new Error(
           result.message ||
           result.error ||
@@ -168,9 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       localStorage.removeItem("naqadaCart");
 
-      alert(
-        "Thank you! Your order has been submitted successfully."
-      );
+      alert("Thank you! Your order has been submitted successfully.");
 
       window.location.href = "index.html";
 
