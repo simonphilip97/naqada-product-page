@@ -215,14 +215,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = await response.json();
 
       if (!response.ok || response.status !== 201) {
-        console.error("EasyOrders error:", result);
+  console.error("EasyOrders Status:", response.status);
+  console.error("EasyOrders Full Response:", result);
 
-        throw new Error(
-          result.message ||
-          result.error ||
-          "Unable to create your order."
-        );
-      }
+  alert(
+    "Order Error:\n" +
+    JSON.stringify(result, null, 2)
+  );
+
+  submitButton.disabled = false;
+  submitButton.textContent = "PLACE ORDER";
+
+  return;
+}
 
       localStorage.removeItem("naqadaCart");
 
